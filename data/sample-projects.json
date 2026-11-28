@@ -1,0 +1,23 @@
+{
+  "_note": "Fictional sample data for the concept demo. No real clients or projects.",
+  "projects": [
+    { "id": "s1", "name": "Gummy Pouch 2026 Refresh", "clients": ["Sunny Snacks Co."], "gate": "2", "targetDelivery": "2027-01-15", "stageEntered": "2026-11-20" },
+    { "id": "s2", "name": "Holiday Gift Box", "clients": ["Sunny Snacks Co."], "gate": "4", "targetDelivery": "2026-12-18", "stageEntered": "2026-11-10" },
+    { "id": "s3", "name": "Mylar Bags 3.5g", "clients": ["Sunny Snacks Co."], "gate": "6", "targetDelivery": "2026-12-03", "stageEntered": "2026-11-26" },
+    { "id": "s4", "name": "Display Tray Sample", "clients": ["Sunny Snacks Co."], "gate": "closed", "targetDelivery": "2026-10-30", "stageEntered": "2026-11-05" },
+    { "id": "s5", "name": "Old Sticker Run", "clients": ["Sunny Snacks Co."], "gate": "closed", "targetDelivery": "2026-05-01", "stageEntered": "2026-05-10" },
+    { "id": "s6", "name": "Paused Tin Concept", "clients": ["Sunny Snacks Co."], "gate": "standby", "targetDelivery": null, "stageEntered": "2026-09-01" },
+
+    { "id": "n1", "name": "Cookie Tin Labels", "clients": ["Northside Bakery"], "gate": "1.5", "targetDelivery": null, "stageEntered": "2026-11-24" },
+    { "id": "n2", "name": "Bread Bag Reprint", "clients": ["Northside Bakery"], "gate": "3", "targetDelivery": "2026-12-22", "stageEntered": "2026-11-18" },
+    { "id": "n3", "name": "Pastry Box 6-pack", "clients": ["Northside Bakery"], "gate": "5", "targetDelivery": "2026-12-08", "stageEntered": "2026-11-25" },
+
+    { "id": "p1", "name": "Trail Mix Stand-up Pouch", "clients": ["Peak Provisions"], "gate": "7", "targetDelivery": "2026-11-20", "stageEntered": "2026-11-21" },
+    { "id": "p2", "name": "Jerky Header Cards", "clients": ["Peak Provisions"], "gate": "1", "targetDelivery": null, "stageEntered": "2026-11-27" },
+    { "id": "p3", "name": "Discontinued Can Wrap", "clients": ["Peak Provisions"], "gate": "discontinued", "targetDelivery": null, "stageEntered": "2026-08-01" },
+    { "id": "p4", "name": "Granola Window Bag", "clients": ["Peak Provisons"], "gate": "4", "targetDelivery": "2026-11-01", "stageEntered": "2026-10-15" }
+  ],
+  "aliases": {
+    "Peak Provisons": "Peak Provisions"
+  }
+}

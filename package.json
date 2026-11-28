@@ -1,0 +1,12 @@
+{
+  "name": "track-buildabrand",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Client-facing project tracker for Build A Brand, generated from the Master Order Pipeline board.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "node src/build.mjs && node src/preview.mjs"
+  }
+}
