@@ -23,7 +23,11 @@ export function normalizeClient(name) {
 // The same name and key always give the same code, so links stay stable
 // between builds, and without the key nobody can work out a code.
 // 20 base32 characters = 100 bits, far too many to guess.
-export function linkCode(clientName, secret) {
-  const mac = createHmac("sha256", secret).update("client:" + normalizeClient(clientName)).digest();
+//
+// version: raise it for one client (via CLIENT_LINK_VERSIONS) to give only that
+// client a new link and retire the old one. Version 1 keeps the original link.
+export function linkCode(clientName, secret, version = 1) {
+  const suffix = version > 1 ? `:v${version}` : "";
+  const mac = createHmac("sha256", secret).update("client:" + normalizeClient(clientName) + suffix).digest();
   return base32(mac).slice(0, 20);
 }

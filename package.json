@@ -1,12 +1,26 @@
 {
   "name": "track-buildabrand",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Client-facing project tracker for Build A Brand, generated from the Master Order Pipeline board.",
+  "description": "Client-facing project tracker for Build A Brand, generated from a Monday.com board.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=22"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
-    "build": "node src/build.mjs",
-    "preview": "node src/build.mjs && node src/preview.mjs"
+    "data": "node scripts/prepare-data.mjs",
+    "build": "node scripts/prepare-data.mjs && vite build && node scripts/check-output.mjs",
+    "dev": "node scripts/prepare-data.mjs && vite dev",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte": "^5.59.2",
+    "vite": "^8.4.0"
   }
 }

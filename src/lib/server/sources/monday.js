@@ -1,4 +1,4 @@
-import { BOARD_ID, COLUMNS, GROUP_TO_GATE } from "../config.mjs";
+import { BOARD_ID, COLUMNS, GROUP_TO_GATE } from "../config.js";
 
 // Reads the Master Order Pipeline from Monday and returns projects in the
 // same shape as the sample data. Only the fields the client page needs are
