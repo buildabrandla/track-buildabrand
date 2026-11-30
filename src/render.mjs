@@ -134,7 +134,7 @@ export function renderClientPage({ client, active, completed, builtAt, timeZone,
   <div style="margin-top:14px"><span class="pill">Project tracker</span></div>
   <h1 class="blk">${esc(client)}${/[.!?]$/.test(client) ? "" : "."} <span>Your orders.</span></h1>
   <p class="lead">Here's where every order stands. Updated ${esc(fmtDateTime(builtAt, timeZone))}.</p>
-  ${sample ? `<div class="banner">Sample data for review. Not a real client.</div>` : ""}
+  ${sample ? `<div class="banner">Test data for review. Not a real client.</div>` : ""}
   <section class="glance" aria-label="At a glance">
     <div><b>${active.length}</b>In progress</div>
     <div><b>${inProd}</b>In production</div>

@@ -1,7 +1,11 @@
 // Monday.com board settings. These are IDs only (no project data), so they are
 // safe to keep in the repo.
 
-export const BOARD_ID = "18402399422"; // [Packaging]: Master Order Pipeline
+// Which board to read. Defaults to the test board. To go live, set the
+// MONDAY_BOARD_ID repo variable to 18402399422 ([Packaging]: Master Order Pipeline).
+// Both boards share the same column and group IDs, so nothing else changes.
+export const TEST_BOARD_ID = "18441824959"; // [Packaging]: Test Order Pipeline
+export const BOARD_ID = process.env.MONDAY_BOARD_ID || TEST_BOARD_ID;
 
 export const COLUMNS = {
   client: "dropdown_mm13kwz8", // Client (dropdown)

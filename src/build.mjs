@@ -16,11 +16,16 @@ import { linkCode, normalizeClient } from "./links.mjs";
 import { renderClientPage, renderLanding } from "./render.mjs";
 import { loadSample } from "./sources/sample.mjs";
 import { loadMonday } from "./sources/monday.mjs";
+import { BOARD_ID, TEST_BOARD_ID } from "./config.mjs";
 
 const env = process.env;
 const source = (env.DATA_SOURCE || "sample").toLowerCase();
 const inCI = env.GITHUB_ACTIONS === "true";
 const sample = source === "sample";
+// The test board holds fictional clients only, so it's treated like sample data:
+// allowed in a public repo, links shown in the run summary.
+const testBoard = source === "monday" && BOARD_ID === TEST_BOARD_ID;
+const demo = sample || testBoard;
 const timeZone = env.TIME_ZONE || "America/Los_Angeles";
 const siteUrl = (env.SITE_URL || "https://buildabrandla.github.io/track-buildabrand").replace(/\/$/, "");
 const OUT = new URL("../dist/", import.meta.url);
@@ -32,12 +37,12 @@ function fail(msg) {
 
 // --- Safety checks -----------------------------------------------------------
 if (!["sample", "monday"].includes(source)) fail(`unknown DATA_SOURCE "${source}".`);
-if (!sample && inCI && env.REPO_PRIVATE !== "true") {
-  fail("real Monday data can only be built from a private repo. " +
-    "In a public repo, build logs and the uploaded site bundle can be downloaded by anyone.");
+if (!demo && inCI && env.REPO_PRIVATE !== "true") {
+  fail("only the test board can be built from a public repo. Real client boards need a " +
+    "private repo: in a public repo, build logs and the uploaded site bundle can be downloaded by anyone.");
 }
-if (!sample && !env.LINK_SECRET) fail("LINK_SECRET is not set.");
-const secret = env.LINK_SECRET || "sample-demo-secret";
+if (!demo && !env.LINK_SECRET) fail("LINK_SECRET is not set.");
+const secret = env.LINK_SECRET || "sample-demo-secret"; // demo only; real boards require LINK_SECRET
 
 // --- Load --------------------------------------------------------------------
 let projects, aliases;
@@ -97,6 +102,10 @@ await writeFile(new URL("index.html", OUT), renderLanding({ logo }));
 await writeFile(new URL("404.html", OUT), renderLanding({ logo }));
 await writeFile(new URL(".nojekyll", OUT), "");
 await writeFile(new URL("robots.txt", OUT), "User-agent: *\nDisallow: /\n");
+// Cloudflare Pages reads this file: keep every page out of search engines and
+// stop the link (which contains the client code) leaking through the Referer header.
+await writeFile(new URL("_headers", OUT),
+  "/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  Cache-Control: public, max-age=300\n");
 
 const links = [];
 for (const c of [...byClient.values()].sort((a, b) => a.name.localeCompare(b.name))) {
@@ -106,22 +115,22 @@ for (const c of [...byClient.values()].sort((a, b) => a.name.localeCompare(b.nam
   const dir = new URL(`${code}/`, OUT);
   await mkdir(dir, { recursive: true });
   await writeFile(new URL("index.html", dir),
-    renderClientPage({ client: c.name, active: c.active, completed: c.completed, builtAt, timeZone, today, sample, logo }));
+    renderClientPage({ client: c.name, active: c.active, completed: c.completed, builtAt, timeZone, today, sample: demo, logo }));
   links.push({ client: c.name, url: `${siteUrl}/${code}/`, active: c.active.length, completed: c.completed.length });
 }
 
 // --- Report ------------------------------------------------------------------
 // Real-data builds log counts only: no client names, project names or links.
-console.log(`Source: ${source}. Clients: ${links.length}. Projects shown: ${stats.shown}, ` +
+console.log(`Source: ${source}${testBoard ? " (test board)" : ""}. Clients: ${links.length}. Projects shown: ${stats.shown}, ` +
   `hidden: ${stats.hidden}, no client set: ${stats.noClient}, unrecognised group: ${stats.unknownGate}.`);
 
-const showLinks = sample || (env.PRINT_LINKS === "1" && !inCI);
+const showLinks = demo || (env.PRINT_LINKS === "1" && !inCI);
 if (showLinks) {
   console.log("");
   for (const l of links) console.log(`${l.client.padEnd(24)} ${l.url}`);
-  if (sample && env.GITHUB_STEP_SUMMARY) {
+  if (demo && env.GITHUB_STEP_SUMMARY) {
     const rows = links.map((l) => `| ${l.client} | ${l.active} | ${l.completed} | ${l.url} |`).join("\n");
     await appendFile(env.GITHUB_STEP_SUMMARY,
-      `### Sample client links\n\n| Client | In progress | Completed | Link |\n|---|---|---|---|\n${rows}\n`);
+      `### ${testBoard ? "Test board" : "Sample"} client links\n\n| Client | In progress | Completed | Link |\n|---|---|---|---|\n${rows}\n`);
   }
 }

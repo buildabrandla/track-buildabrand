@@ -4,8 +4,8 @@ import { BOARD_ID, COLUMNS, GROUP_TO_GATE } from "../config.mjs";
 // same shape as the sample data. Only the fields the client page needs are
 // requested: item name, group, client, target delivery and stage-entered date.
 //
-// Not yet tested against the live API. Run it once with real data before
-// relying on it (and only from a private repo).
+// Tested offline against the test board's data shape. Run it once against
+// the live API before sending real links (and only from a private repo).
 
 const API = "https://api.monday.com/v2";
 
@@ -59,6 +59,12 @@ function parseJson(s) {
   try { return s ? JSON.parse(s) : null; } catch { return null; }
 }
 
+// "2026-12-01 - 2026-12-03" -> "2026-12-03"; "2026-11-20" -> "2026-11-20"
+function lastDate(text) {
+  const all = (text || "").match(/\d{4}-\d{2}-\d{2}/g);
+  return all ? all[all.length - 1] : null;
+}
+
 function toProject(item) {
   const cv = Object.fromEntries(item.column_values.map((c) => [c.id, c]));
   const clientText = cv[COLUMNS.client]?.text || "";
@@ -69,8 +75,8 @@ function toProject(item) {
     name: item.name,
     clients: clientText.split(",").map((s) => s.trim()).filter(Boolean),
     gate: gateFor(item.group),
-    targetDelivery: timeline?.to || null,
-    stageEntered: entered?.date || null,
+    targetDelivery: timeline?.to || lastDate(cv[COLUMNS.targetDelivery]?.text),
+    stageEntered: entered?.date || lastDate(cv[COLUMNS.stageEntered]?.text),
   };
 }
 

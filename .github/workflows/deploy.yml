@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # "Run workflow" button in the Actions tab
-  # Hourly refresh. Turn this on only when using real Monday data,
-  # and only after the repo is private.
+  # Daily refresh at 15:17 UTC (11:17 PM Philippines, 7:17 AM Los Angeles).
+  # Turn this on once the repo is private and reading from Monday.
   # schedule:
-  #   - cron: "0 * * * *"
+  #   - cron: "17 15 * * *"
 
 permissions:
   contents: read
@@ -42,6 +42,7 @@ jobs:
           LINK_SECRET: ${{ secrets.LINK_SECRET }}
           MONDAY_API_TOKEN: ${{ secrets.MONDAY_API_TOKEN }}
           CLIENT_ALIASES: ${{ secrets.CLIENT_ALIASES }}
+          MONDAY_BOARD_ID: ${{ vars.MONDAY_BOARD_ID }}
         run: |
           export SITE_URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
           node src/build.mjs
